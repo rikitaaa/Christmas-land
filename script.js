@@ -697,6 +697,9 @@ async function openPostcard(type) {
 
         postcardArt.src = artwork;
 
+postcardArt.style.transform =
+    type === "snowman" ? "translateX(28px)" : "none";
+
         // Hide customization screen
         snowmanScreen.classList.add("hidden");
         treeScreen.classList.add("hidden");
@@ -850,24 +853,15 @@ async function generatePostcardFile() {
     const artWidth = artImage.naturalWidth * scale;
     const artHeight = artImage.naturalHeight * scale;
 
-    const artX = (canvas.width - artWidth) / 2;
+    let artX = (canvas.width - artWidth) / 2;
+
+if (currentCreation === "snowman") {
+    artX += 28 * scale;
+}
     const artY = area.y + (area.height - artHeight) / 2;
 
     ctx.imageSmoothingEnabled = false;
-    // Centre the snowman artwork inside the postcard
-let finalX = artX;
-
-if (currentCreation === "snowman") {
-    finalX = artX + 90 * scale;
-}
-
-ctx.drawImage(
-    artImage,
-    finalX,
-    artY,
-    artWidth,
-    artHeight
-);
+    ctx.drawImage(artImage, artX, artY, artWidth, artHeight);
 
     // Draw snowfall directly onto the downloaded postcard
     ctx.textAlign = "center";

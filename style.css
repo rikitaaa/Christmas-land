@@ -764,6 +764,9 @@ button:hover {
 .tree-stage {
     position: relative;
     isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 #tree-base {
@@ -772,7 +775,12 @@ button:hover {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    object-position: center center;
     z-index: 1;
+    image-rendering: pixelated;
+}
+.tree-stage > img {
+    transform: translateX(-28px);
 }
 
 .tree-decor-layer {
@@ -952,4 +960,21 @@ body > .postcard-credit,
         transform: translateX(28px) !important;
     }
 
+}
+/* CENTRED POSTCARD ARTWORK */
+
+#postcard-art {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    image-rendering: pixelated;
+}
+/* Fix tree alignment in customization screen */
+.tree-stage #tree-base,
+.tree-stage #tree-eyes,
+.tree-stage #tree-mouth,
+.tree-stage .tree-decor-layer {
+    transform: translateX(-15px) !important;
 }
