@@ -856,7 +856,7 @@ async function generatePostcardFile() {
     let artX = (canvas.width - artWidth) / 2;
 
 if (currentCreation === "snowman") {
-    artX += 28 * scale;
+    artX += 3 * scale;
 }
     const artY = area.y + (area.height - artHeight) / 2;
 
