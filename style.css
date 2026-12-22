@@ -1,0 +1,943 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Patrick+Hand&display=swap');
+
+:root {
+    --navy: #10152F;
+    --pink: #ECA7C5;
+    --light-pink: #FFE3EF;
+    --cream: #FFF5DE;
+    --blue: #A8C7FA;
+    --white: #FFFFFF;
+    --dark: #28243D;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'Press Start 2P', cursive;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =====================================
+   1. INTRO SCREEN
+===================================== */
+
+.intro-screen {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+
+    background-color: var(--navy);
+    background-image: url("public/assets/Background/winter-background.png");
+    background-size: cover;
+    background-position: center;
+}
+
+.welcome-text {
+    position: relative;
+    z-index: 2;
+    width: min(90%, 700px);
+    padding: 25px;
+    text-shadow: 2px 3px 5px #10152F;
+}
+
+.welcome-text h1 {
+    color: var(--pink);
+    font-size: clamp(20px, 4vw, 38px);
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.welcome-text p {
+    font-size: 10px;
+    line-height: 2.2;
+}
+
+.small-heading {
+    color: var(--cream);
+}
+
+#start-button {
+    margin-top: 35px;
+    padding: 17px 20px;
+    background: var(--pink);
+    color: var(--navy);
+    border: 3px solid white;
+    border-radius: 5px;
+    font-size: 10px;
+}
+
+
+/* =====================================
+   2. SNOWFALL
+===================================== */
+
+.snow-container,
+.postcard-snow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.snowflake {
+    position: absolute;
+    top: -25px;
+    color: #FFFFFF;
+    animation: snowfall linear forwards;
+    pointer-events: none;
+    text-shadow: 0 0 5px white;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.2;
+    }
+}
+
+
+/* =====================================
+   3. CHOICE SCREEN
+===================================== */
+
+.choice-screen {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 60px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.choice-screen h2 {
+    color: var(--pink);
+    font-size: clamp(14px, 2vw, 22px);
+    line-height: 1.8;
+}
+
+.choice-screen > p {
+    font-size: 9px;
+    line-height: 2;
+    margin: 15px 0 35px;
+}
+
+.choice-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+
+.choice-card {
+    width: min(100%, 280px);
+    padding: 25px 18px;
+    background: var(--cream);
+    color: var(--navy);
+    border: 5px solid var(--pink);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.choice-icon {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.choice-card h3 {
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.choice-card p {
+    font-size: 8px;
+    line-height: 2;
+    margin-bottom: 20px;
+}
+
+.choice-card button {
+    padding: 12px;
+    background: var(--pink);
+    border: 2px solid var(--navy);
+    border-radius: 4px;
+    font-size: 8px;
+}
+
+
+/* =====================================
+   4. CUSTOMIZER HEADER
+===================================== */
+
+.customizer-screen {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 25px 15px 45px;
+}
+
+.customizer-header {
+    max-width: 950px;
+    margin: 0 auto 25px;
+    text-align: center;
+    position: relative;
+}
+
+.customizer-header h2 {
+    color: var(--pink);
+    font-size: clamp(13px, 2vw, 20px);
+    line-height: 1.8;
+    margin: 12px 0;
+}
+
+.customizer-header p {
+    font-size: 9px;
+    line-height: 2;
+}
+
+.customizer-header button {
+    display: block;
+    padding: 10px 14px;
+    background: var(--pink);
+    border: 2px solid white;
+    border-radius: 4px;
+    color: var(--navy);
+    font-size: 8px;
+}
+
+
+/* =====================================
+   5. CUSTOMIZER WORKSPACE
+===================================== */
+
+.customizer-workspace {
+    width: min(100%, 950px);
+    min-height: 480px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    align-items: stretch;
+}
+
+.snowman-preview {
+    min-height: 440px;
+    background: #F1E9AC;
+    border: 5px solid var(--pink);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+}
+
+.snowman-stage {
+    position: relative;
+    width: 100%;
+    height: 410px;
+    max-width: 370px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.snowman-stage > img {
+    image-rendering: pixelated;
+}
+
+.snowman-stage #snowman-base,
+.snowman-stage #tree-base {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    position: relative;
+    z-index: 1;
+}
+
+.snowman-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: none;
+    image-rendering: pixelated;
+    pointer-events: none;
+}
+
+/* Snowman layer order */
+
+#snowman-hat {
+    z-index: 2;
+}
+
+#snowman-eyes {
+    z-index: 3;
+}
+
+#snowman-nose {
+    z-index: 4;
+}
+
+#snowman-mouth {
+    z-index: 5;
+}
+
+#snowman-muffler {
+    z-index: 6;
+}
+
+/* Tree layer order */
+
+#tree-eyes {
+    z-index: 3;
+}
+
+#tree-mouth {
+    z-index: 4;
+}
+
+
+/* =====================================
+   6. CUSTOMIZATION PANEL
+===================================== */
+
+.customization-panel {
+    min-width: 0;
+    min-height: 440px;
+    padding: 20px;
+    background: var(--cream);
+    color: var(--navy);
+    border: 5px solid var(--pink);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+.customization-panel > h2 {
+    font-size: 12px;
+    line-height: 1.8;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+/* =====================================
+   7. CATEGORY TABS
+===================================== */
+
+.category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.category-tabs button {
+    padding: 10px;
+    background: white;
+    color: var(--navy);
+    border: 2px solid #D7C8C8;
+    border-radius: 4px;
+    font-size: 7px;
+}
+
+.category-tabs button.active {
+    background: var(--pink);
+    border-color: var(--navy);
+}
+
+
+/* =====================================
+   8. ACCESSORY DISPLAY
+===================================== */
+
+.accessory-display {
+    min-height: 230px;
+    height: 230px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 12px;
+    background: #FFF8F2;
+    border: 2px dashed #D6A5BA;
+    border-radius: 5px;
+}
+
+.accessory-group {
+    display: none;
+}
+
+.accessory-group.active {
+    display: block;
+}
+
+.accessory-group h3 {
+    text-align: center;
+    font-size: 8px;
+    line-height: 2;
+    margin-bottom: 10px;
+}
+
+.option-hint {
+    text-align: center;
+    font-size: 7px;
+    line-height: 2;
+    color: #9A5576;
+    margin-bottom: 10px;
+}
+
+.accessory-options {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 82px));
+    justify-content: center;
+    gap: 10px;
+}
+
+.accessory-option {
+    width: 82px;
+    height: 82px;
+    padding: 5px;
+    border: 2px solid #E5D4DC;
+    background: white;
+    border-radius: 5px;
+}
+
+.accessory-option img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.accessory-option.selected {
+    border: 3px solid #ECA7C5;
+    background: #FFE3EF;
+}
+
+.reset-button,
+.finish-button {
+    width: 100%;
+    padding: 13px 8px;
+    margin-top: 12px;
+    background: var(--pink);
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    border-radius: 4px;
+    font-size: 8px;
+}
+
+.finish-button {
+    background: var(--navy);
+    color: white;
+}
+
+
+/* =====================================
+   9. POSTCARD SCREEN
+===================================== */
+
+.postcard-screen {
+    min-height: 100vh;
+    min-height: 100svh;
+    position: relative;
+    overflow: hidden;
+    padding: 35px 15px 50px;
+    background:
+        radial-gradient(circle at 15% 20%, #28385B 0, transparent 30%),
+        radial-gradient(circle at 85% 75%, #26314F 0, transparent 30%),
+        var(--navy);
+}
+
+.postcard-snow {
+    z-index: 0;
+}
+
+.postcard-content {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 600px);
+    margin: auto;
+    text-align: center;
+}
+
+.postcard-kicker {
+    font-size: 8px;
+    color: var(--blue);
+    line-height: 2;
+}
+
+.postcard-content > h1 {
+    color: var(--pink);
+    font-size: clamp(14px, 3vw, 24px);
+    line-height: 1.8;
+    margin: 15px 0;
+}
+
+.postcard-subtitle {
+    font-size: 8px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================
+   10. POLAROID
+===================================== */
+
+.polaroid-card {
+    width: min(100%, 350px);
+    margin: 0 auto;
+    padding: 15px 15px 20px;
+    background: #FFFFFF;
+    border: 7px solid #F5D9E5;
+    box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.25);
+    transform: rotate(-2deg);
+    transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.polaroid-picture {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background-color: #10152F;
+    background-image:
+        radial-gradient(circle, #DCEBFA 1px, transparent 2px);
+    background-size: 19px 19px;
+    border: 3px solid rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.polaroid-picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    image-rendering: pixelated;
+}
+
+.polaroid-note {
+    padding: 15px 5px 3px;
+    color: var(--navy);
+}
+
+.polaroid-note h2 {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 34px;
+    font-weight: bold;
+    line-height: 1.2;
+    color: #B85F87;
+}
+
+.polaroid-note p {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 17px;
+    line-height: 1.5;
+    margin-top: 5px;
+}
+
+.polaroid-note span {
+    display: block;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+
+/* =====================================
+   11. POLAROID FRAME STYLES
+===================================== */
+
+.frame-pink {
+    background: #FFF1F6;
+    border-color: #ECA7C5;
+}
+
+.frame-classic {
+    background: #FFF8E8;
+    border-color: #C69C65;
+}
+
+.frame-icy {
+    background: #EAF5FF;
+    border-color: #A8C7FA;
+}
+
+.frame-lavender {
+    background: #F4EEFF;
+    border-color: #C6B2EA;
+}
+
+
+/* =====================================
+   12. FRAME SELECTION
+===================================== */
+
+.frame-section {
+    margin-top: 35px;
+}
+
+.frame-section h3 {
+    color: var(--pink);
+    font-size: 9px;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.frame-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.frame-option {
+    padding: 12px 14px;
+    background: white;
+    color: var(--navy);
+    border: 2px solid transparent;
+    border-radius: 5px;
+    font-size: 8px;
+}
+
+.frame-option.active {
+    border-color: var(--pink);
+    background: #FFE3EF;
+}
+
+
+/* =====================================
+   13. POSTCARD BUTTONS
+===================================== */
+
+.postcard-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.postcard-buttons button {
+    padding: 14px 16px;
+    background: var(--pink);
+    color: var(--navy);
+    border: 2px solid white;
+    border-radius: 5px;
+    font-size: 8px;
+}
+
+#share-button {
+    background: var(--blue);
+}
+
+.edit-button {
+    margin-top: 18px;
+    padding: 12px;
+    background: transparent;
+    color: white;
+    border: 1px solid var(--pink);
+    border-radius: 5px;
+    font-size: 8px;
+}
+
+.postcard-message {
+    min-height: 30px;
+    margin-top: 15px;
+    color: var(--pink);
+    font-size: 8px;
+    line-height: 2;
+}
+
+
+/* =====================================
+   14. MOBILE RESPONSIVENESS
+===================================== */
+
+@media (max-width: 700px) {
+
+    .customizer-workspace {
+        grid-template-columns: 1fr;
+        max-width: 430px;
+    }
+
+    .snowman-preview {
+        min-height: 330px;
+    }
+
+    .snowman-stage {
+        height: 300px;
+    }
+
+    .customization-panel {
+        min-height: auto;
+    }
+
+    .accessory-options {
+        grid-template-columns: repeat(3, minmax(0, 75px));
+    }
+
+    .accessory-option {
+        width: 75px;
+        height: 75px;
+    }
+
+    .customizer-header {
+        padding-top: 10px;
+    }
+
+    .choice-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .accessory-options {
+        grid-template-columns: repeat(3, minmax(0, 62px));
+        gap: 7px;
+    }
+
+    .accessory-option {
+        width: 62px;
+        height: 62px;
+    }
+
+    .category-tabs button {
+        padding: 8px 6px;
+        font-size: 6px;
+    }
+
+    .polaroid-card {
+        width: 95%;
+    }
+
+    .polaroid-note h2 {
+        font-size: 29px;
+    }
+
+}
+
+/* TREE PREVIEW LAYER FIX */
+
+.tree-stage {
+    position: relative;
+    isolation: isolate;
+}
+
+#tree-base {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 1;
+}
+
+.tree-decor-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block !important;
+    z-index: 2;
+    pointer-events: none;
+}
+
+#tree-eyes {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 3;
+    pointer-events: none;
+}
+
+#tree-mouth {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    z-index: 4;
+    pointer-events: none;
+}
+
+
+
+/* FIXED SNOWMAN POSITION */
+
+.snowman-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.snowman-stage {
+    position: relative;
+    width: min(100%, 360px);
+    height: 410px;
+    margin: auto;
+    flex: 0 0 auto;
+    isolation: isolate;
+}
+
+.snowman-stage #snowman-base,
+.snowman-stage .snowman-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    image-rendering: pixelated;
+    transform: none;
+}
+
+.snowman-stage #snowman-base {
+    display: block;
+    z-index: 1;
+}
+
+.snowman-stage #snowman-hat {
+    z-index: 2;
+}
+
+.snowman-stage #snowman-eyes {
+    z-index: 3;
+}
+
+.snowman-stage #snowman-nose {
+    z-index: 4;
+}
+
+.snowman-stage #snowman-mouth {
+    z-index: 5;
+}
+
+.snowman-stage #snowman-muffler {
+    z-index: 6;
+}
+
+@media (max-width: 700px) {
+    .snowman-stage {
+        height: 300px;
+    }
+}
+
+
+
+/* =====================================
+   FINAL POSTCARD FIX
+===================================== */
+
+#polaroid-card {
+    position: relative;
+    width: min(88vw, 320px);
+    margin: 0 auto;
+    padding: 14px;
+    aspect-ratio: auto;
+    background-image: none !important;
+    overflow: visible;
+    border: 5px solid #ECA7C5;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+    transform: none;
+}
+
+/* Four postcard colours */
+
+#polaroid-card.frame-pink {
+    background-color: #F8DDE8;
+    border-color: #ECA7C5;
+}
+
+#polaroid-card.frame-classic {
+    background-color: #F5F0E6;
+    border-color: #C69C65;
+}
+
+#polaroid-card.frame-icy {
+    background-color: #DDEFF7;
+    border-color: #A8C7FA;
+}
+
+#polaroid-card.frame-lavender {
+    background-color: #E9DFF5;
+    border-color: #C6B2EA;
+}
+
+/* Picture area */
+
+.polaroid-picture {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #10152F;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Creator credit: only on the final Polaroid */
+.postcard-credit {
+    display: block;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: #493849;
+    margin-top: 12px;
+}
+
+/* Hide creator credit everywhere outside the postcard */
+body > .postcard-credit,
+.intro-screen .postcard-credit,
+.snowman-screen .postcard-credit,
+.tree-screen .postcard-credit {
+    display: none;
+}

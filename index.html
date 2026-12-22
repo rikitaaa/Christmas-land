@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Christmas Wonderland</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Patrick+Hand&display=swap"
+          rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- =================================
+         1. INTRO SCREEN
+    ================================== -->
+
+    <main class="intro-screen" id="intro-screen">
+
+        <div class="snow-container" id="snow-container"></div>
+
+        <div class="welcome-text">
+
+            <h1>A LITTLE CHRISTMAS GIFT</h1>
+
+            <p>Welcome to my little winter wonderland</p>
+
+            <button id="start-button" type="button">
+                START CREATING
+            </button>
+
+        </div>
+
+    </main>
+
+
+    <!-- =================================
+         2. CHOICE SCREEN
+    ================================== -->
+
+    <section class="choice-screen hidden" id="choice-screen">
+
+        <h2>What would you like to create?</h2>
+
+        <p>Choose your little Christmas project!</p>
+
+        <div class="choice-container">
+
+            <div class="choice-card" id="snowman-choice">
+
+                <div class="choice-icon">⛄</div>
+
+                <h3>Snowman</h3>
+
+                <p>Decorate your own snowman!</p>
+
+                <button type="button">CREATE SNOWMAN</button>
+
+            </div>
+
+            <div class="choice-card" id="tree-choice">
+
+                <div class="choice-icon">🎄</div>
+
+                <h3>Christmas Tree</h3>
+
+                <p>Make your own festive tree!</p>
+
+                <button type="button">CREATE TREE</button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         3. SNOWMAN CUSTOMIZER
+    ================================== -->
+
+    <section class="customizer-screen hidden" id="customizer-screen">
+
+        <div class="customizer-header">
+
+            <button id="back-button" type="button">← BACK</button>
+
+            <h2>Decorate Your Snowman</h2>
+
+            <p>Make your own little snow friend!</p>
+
+        </div>
+
+        <div class="customizer-workspace">
+
+            <!-- SNOWMAN PREVIEW -->
+
+            <div class="snowman-preview">
+
+                <div class="snowman-stage">
+
+                    <img id="snowman-base"
+                         src="public/assets/snowman/base.png"
+                         alt="Snowman base">
+
+                    <img id="snowman-hat" class="snowman-layer" alt="Hat">
+
+                    <img id="snowman-eyes" class="snowman-layer" alt="Eyes">
+
+                    <img id="snowman-nose" class="snowman-layer" alt="Nose">
+
+                    <img id="snowman-mouth" class="snowman-layer" alt="Mouth">
+
+                    <img id="snowman-muffler" class="snowman-layer" alt="Muffler">
+
+                </div>
+
+            </div>
+
+            <!-- SNOWMAN OPTIONS -->
+
+            <div class="customization-panel">
+
+                <h2>Customize Me!</h2>
+
+                <div class="category-tabs">
+
+                    <button class="category-tab active"
+                            data-category="hat-options" type="button">🎩 Hat</button>
+
+                    <button class="category-tab"
+                            data-category="eye-options" type="button">👀 Eyes</button>
+
+                    <button class="category-tab"
+                            data-category="nose-options" type="button">🥕 Nose</button>
+
+                    <button class="category-tab"
+                            data-category="mouth-options" type="button">😊 Mouth</button>
+
+                    <button class="category-tab"
+                            data-category="muffler-options" type="button">🧣 Muffler</button>
+
+                </div>
+
+                <div class="accessory-display">
+
+                    <div class="accessory-group active" id="hat-options">
+                        <h3>Choose Your Hat</h3>
+                    </div>
+
+                    <div class="accessory-group" id="eye-options">
+                        <h3>Choose Your Eyes</h3>
+                    </div>
+
+                    <div class="accessory-group" id="nose-options">
+                        <h3>Choose Your Nose</h3>
+                    </div>
+
+                    <div class="accessory-group" id="mouth-options">
+                        <h3>Choose Your Mouth</h3>
+                    </div>
+
+                    <div class="accessory-group" id="muffler-options">
+                        <h3>Choose Your Muffler</h3>
+                    </div>
+
+                </div>
+
+                <button class="reset-button" id="reset-button" type="button">
+                    RESET SNOWMAN
+                </button>
+
+                <button class="finish-button" id="snowman-finish-button" type="button">
+                    FINISH 🎁
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         4. CHRISTMAS TREE CUSTOMIZER
+    ================================== -->
+
+    <section class="customizer-screen hidden" id="tree-customizer-screen">
+
+        <div class="customizer-header">
+
+            <button id="tree-back-button" type="button">← BACK</button>
+
+            <h2>Decorate Your Christmas Tree</h2>
+
+            <p>Make your little tree magical!</p>
+
+        </div>
+
+        <div class="customizer-workspace">
+
+            <!-- TREE PREVIEW -->
+
+            <div class="snowman-preview">
+
+                <div class="snowman-stage tree-stage">
+
+                    <img id="tree-base"
+                         src="public/assets/tree/base.png"
+                         alt="Christmas tree">
+
+                    <img id="tree-eyes" class="snowman-layer" alt="Tree eyes">
+
+                    <img id="tree-mouth" class="snowman-layer" alt="Tree mouth">
+
+                    <!-- Multiple decorations are added by JavaScript -->
+
+                </div>
+
+            </div>
+
+            <!-- TREE OPTIONS -->
+
+            <div class="customization-panel">
+
+                <h2>Customize Your Tree!</h2>
+
+                <div class="category-tabs">
+
+                    <button class="tree-tab active"
+                            data-category="tree-decor-options" type="button">🎀 Decor</button>
+
+                    <button class="tree-tab"
+                            data-category="tree-eyes-options" type="button">👀 Eyes</button>
+
+                    <button class="tree-tab"
+                            data-category="tree-mouth-options" type="button">😊 Mouths</button>
+
+                </div>
+
+                <div class="accessory-display">
+
+                    <div class="accessory-group active" id="tree-decor-options">
+                        <h3>Choose Your Decorations</h3>
+                        <p class="option-hint">You can select more than one!</p>
+                    </div>
+
+                    <div class="accessory-group" id="tree-eyes-options">
+                        <h3>Choose Your Eyes</h3>
+                    </div>
+
+                    <div class="accessory-group" id="tree-mouth-options">
+                        <h3>Choose Your Mouth</h3>
+                    </div>
+
+                </div>
+
+                <button class="reset-button" id="tree-reset-button" type="button">
+                    RESET TREE
+                </button>
+
+                <button class="finish-button" id="tree-finish-button" type="button">
+                    FINISH 🎁
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================
+         5. FINAL POLAROID POSTCARD
+    ================================== -->
+
+
+<section class="postcard-screen hidden" id="postcard-screen">
+
+    <div class="postcard-snow" id="postcard-snow"></div>
+
+    <div class="postcard-content">
+
+        <p class="postcard-kicker">A LITTLE MEMORY TO KEEP</p>
+
+        <h1>Your Christmas Postcard</h1>
+
+        <p class="postcard-subtitle">
+            A little creation, made with love ♡
+        </p>
+
+        <div class="polaroid-card frame-pink" id="polaroid-card">
+
+            <div class="polaroid-picture">
+                <img id="postcard-art"
+                     alt="Your customized Christmas creation">
+            </div>
+
+            <div class="polaroid-note">
+                <h2>Merry Christmas!</h2>
+                <p>Wishing you a little magic and lots of joy ♡</p>
+                 <span class="postcard-credit">Made by Riki ♡</span>
+            </div>
+
+        </div>
+
+        <div class="frame-section">
+
+            <h3>Choose your postcard frame</h3>
+
+            <div class="frame-options">
+
+                <button class="frame-option active"
+                        data-frame="frame-pink" type="button">
+                    Pink
+                </button>
+
+                <button class="frame-option"
+                        data-frame="frame-classic" type="button">
+                    Classic
+                </button>
+
+                <button class="frame-option"
+                        data-frame="frame-icy" type="button">
+                    Icy Blue
+                </button>
+
+                <button class="frame-option"
+                        data-frame="frame-lavender" type="button">
+                    Lavender
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="postcard-buttons">
+
+            <button id="download-button" type="button">
+                DOWNLOAD POSTCARD ↓
+            </button>
+
+            <button id="share-button" type="button">
+                SHARE ♡
+            </button>
+
+        </div>
+
+        <button id="edit-button" class="edit-button" type="button">
+            ← EDIT MY CREATION
+        </button>
+
+        <p id="postcard-message" class="postcard-message"></p>
+
+    </div>
+
+</section>
+
+   
+<audio id="background-music"
+       src="public/assets/music/christmas-song.mp3"
+       autoplay
+       loop>
+</audio>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
