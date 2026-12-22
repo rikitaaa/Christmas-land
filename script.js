@@ -854,7 +854,20 @@ async function generatePostcardFile() {
     const artY = area.y + (area.height - artHeight) / 2;
 
     ctx.imageSmoothingEnabled = false;
-    ctx.drawImage(artImage, artX, artY, artWidth, artHeight);
+    // Centre the snowman artwork inside the postcard
+let finalX = artX;
+
+if (currentCreation === "snowman") {
+    finalX = artX + 28 * scale;
+}
+
+ctx.drawImage(
+    artImage,
+    finalX,
+    artY,
+    artWidth,
+    artHeight
+);
 
     // Draw snowfall directly onto the downloaded postcard
     ctx.textAlign = "center";
