@@ -858,7 +858,7 @@ async function generatePostcardFile() {
 let finalX = artX;
 
 if (currentCreation === "snowman") {
-    finalX = artX + 28 * scale;
+    finalX = artX + 90 * scale;
 }
 
 ctx.drawImage(
