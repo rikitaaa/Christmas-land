@@ -941,3 +941,15 @@ body > .postcard-credit,
 .tree-screen .postcard-credit {
     display: none;
 }
+
+/* =====================================
+   SNOWMAN MOBILE POSITION ADJUSTMENT
+===================================== */
+
+@media (max-width: 700px) {
+
+    .snowman-stage > img {
+        transform: translateX(28px) !important;
+    }
+
+}
